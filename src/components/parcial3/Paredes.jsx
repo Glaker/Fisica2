@@ -17,8 +17,8 @@ const PASOS = [
       + '\n- Si estuviera más fría, saldría {{pQ|calor}} y el agua se congelaría.'
       + '\n\nQue el balde esté estable obliga a que la habitación esté a 0 °C. Ese es el salto que impulsa toda la conducción del punto (a).',
     formula: [
-      'T_{\\text{hab}} = 0\\ \\text{°C} \\quad (\\text{hielo y agua en equilibrio a 1 atm})',
-      '\\Delta T = T_{\\text{hab}} - T_{\\text{ext}} = 0 - (-20) = \\hl{20}\\ \\text{°C} = 20\\ \\text{K}',
+      '\\begin{gathered} T_{\\text{hab}} = 0\\ \\text{°C} \\\\ (\\text{hielo y agua en equilibrio a 1 atm}) \\end{gathered}',
+      '\\begin{aligned} \\Delta T &= T_{\\text{hab}} - T_{\\text{ext}} = 0 - (-20) \\\\ &= \\hl{20}\\ \\text{°C} = 20\\ \\text{K} \\end{aligned}',
     ],
     simbolos: [
       { simbolo: 'T_{\\text{hab}}', significado: '{{pT|Temperatura}} de la habitación (la fija el balde)' },
@@ -76,7 +76,8 @@ const PASOS = [
       'R_{\\text{madera}} = \\frac{0{,}04}{0{,}08 \\cdot 10} = 0{,}050\\ \\text{K/W}',
       '\\eq{serie}{R_{\\text{opaca}} = R_{\\text{aerogel}} + R_{\\text{madera}}} = \\hl{0{,}300}\\ \\text{K/W}',
       '\\dot Q_{\\text{opaca}} = \\frac{\\Delta T}{R_{\\text{opaca}}} = \\frac{20}{0{,}300} = \\hl{66{,}7}\\ \\text{W}',
-      '\\Delta T_{\\text{aerogel}} = \\dot Q\\,R_{\\text{aerogel}} = 16{,}7\\ \\text{°C} \\qquad \\Delta T_{\\text{madera}} = 3{,}3\\ \\text{°C}',
+      '\\Delta T_{\\text{aerogel}} = \\dot Q\\,R_{\\text{aerogel}} = 16{,}7\\ \\text{°C}',
+      '\\Delta T_{\\text{madera}} = \\dot Q\\,R_{\\text{madera}} = 3{,}3\\ \\text{°C}',
     ],
     simbolos: [
       { simbolo: 'R_{\\text{aerogel}}', significado: '{{pR|Resistencia}} de los 5 cm de aerogel sobre 10 m²' },
@@ -103,7 +104,8 @@ const PASOS = [
     formula: [
       'R_{\\text{vidrio}} = \\frac{0{,}006}{0{,}80 \\cdot 2} = \\hl{0{,}00375}\\ \\text{K/W}',
       '\\dot Q_{\\text{ventana}} = \\frac{20}{0{,}00375} = \\hl{5333{,}3}\\ \\text{W}',
-      '\\eq{serie}{\\dot Q_{\\text{total}} = \\dot Q_{\\text{opaca}} + \\dot Q_{\\text{ventana}}} = 66{,}7 + 5333{,}3 = \\hl{5400}\\ \\text{W}',
+      '\\eq{serie}{\\dot Q_{\\text{total}} = \\dot Q_{\\text{opaca}} + \\dot Q_{\\text{ventana}}}',
+      '\\dot Q_{\\text{total}} = 66{,}7 + 5333{,}3 = \\hl{5400}\\ \\text{W}',
       '\\frac{\\dot Q_{\\text{ventana}}}{\\dot Q_{\\text{total}}} = 98{,}8\\ \\% \\qquad \\frac{A_{\\text{ventana}}}{A_{\\text{pared}}} = 17\\ \\%',
     ],
     simbolos: [
@@ -128,7 +130,7 @@ const PASOS = [
       + '\n\n**Limitación del enunciado:** da el espesor del ladrillo (15 cm) pero no la superficie de las paredes interiores. Hipótesis: planta de 4 m × 4 m y 3 m de alto, así las otras tres paredes son interiores y suman {{pA|A}} = 36 m². Como el resultado depende de ese dato, va la sensibilidad.',
     formula: [
       '\\eq{balance}{\\dot Q_{\\text{ladrillo}} = \\dot Q_{\\text{exterior}}} = 5400\\ \\text{W}',
-      'T_{\\text{vec}} = T_{\\text{hab}} + \\dot Q\\,\\frac{e_{\\text{lad}}}{k_{\\text{lad}}\\,A} = 0 + \\frac{5400 \\cdot 0{,}15}{0{,}80 \\cdot 36} = \\hl{28{,}1}\\ \\text{°C}',
+      '\\begin{aligned} T_{\\text{vec}} &= T_{\\text{hab}} + \\dot Q\\,\\frac{e_{\\text{lad}}}{k_{\\text{lad}}\\,A} \\\\ &= 0 + \\frac{5400 \\cdot 0{,}15}{0{,}80 \\cdot 36} \\\\ &= \\hl{28{,}1}\\ \\text{°C} \\end{aligned}',
       '\\begin{array}{r|c|c} A\\ [\\text{m}^2] & R\\ [\\text{K/W}] & T_{\\text{vec}}\\ [\\text{°C}] \\\\ \\hline 12 & 0{,}01563 & 84{,}4 \\\\ 24 & 0{,}00781 & 42{,}2 \\\\ 36 & 0{,}00521 & \\hl{28{,}1} \\\\ 52 & 0{,}00361 & 19{,}5 \\end{array}',
     ],
     simbolos: [
@@ -152,7 +154,7 @@ const PASOS = [
     texto: 'Sí, completamente. Al romperse la calefacción, la casa se equilibra con el exterior: el estado final de todo el sistema es **−20 °C**.'
       + '\n\nA presión atmosférica, por debajo de 0 °C la fase estable del agua es el **sólido**: el agua líquida no puede existir en equilibrio a −20 °C. El estado final del balde es toda la masa, 0,5 + 1,5 = 2,0 kg, convertida en hielo a −20 °C.',
     formula: [
-      'T_{\\text{final}} = T_{\\text{ext}} = -20\\ \\text{°C} \\;<\\; T_{\\text{fusión}}\\,(1\\ \\text{atm}) = 0\\ \\text{°C}',
+      '\\begin{aligned} T_{\\text{final}} &= T_{\\text{ext}} = -20\\ \\text{°C} \\\\ &< T_{\\text{fusión}}\\,(1\\ \\text{atm}) = 0\\ \\text{°C} \\end{aligned}',
       'm_{\\text{hielo}}^{\\text{final}} = 0{,}5 + 1{,}5 = \\hl{2{,}0}\\ \\text{kg} \\quad \\text{a } {-20}\\ \\text{°C}',
     ],
     simbolos: [
@@ -180,7 +182,8 @@ const PASOS = [
       '\\eq{entalpia}{Q_P = \\Delta H} \\qquad H = U + PV',
       '\\eq{latente}{Q_1 = m_{\\text{agua}}\\,L_f} = 1{,}5 \\cdot 334 = \\hl{501{,}0}\\ \\text{kJ}',
       '\\eq{sensible}{Q_2 = m\\,c_{\\text{hielo}}\\,\\Delta T} = 2{,}0 \\cdot 2090 \\cdot 20 = \\hl{83{,}6}\\ \\text{kJ}',
-      '\\Delta H_{\\text{balde}} = -(501{,}0 + 83{,}6) = -584{,}6\\ \\text{kJ} \\;\\Rightarrow\\; \\text{se extraen } \\hl{584{,}6\\ \\text{kJ}} \\approx 140\\ \\text{kcal}',
+      '\\Delta H_{\\text{balde}} = -(501{,}0 + 83{,}6) = -584{,}6\\ \\text{kJ}',
+      '\\Rightarrow\\; \\text{se extraen } \\hl{584{,}6\\ \\text{kJ}} \\approx 140\\ \\text{kcal}',
     ],
     simbolos: [
       { simbolo: 'H',                 significado: '{{pH|Entalpía}}, H = U + PV [J]' },
@@ -204,14 +207,14 @@ const PASOS = [
     titulo: 'Limitaciones del modelo: películas de aire',
     texto: 'El cálculo de (a) es correcto **dentro del modelo** que pide el enunciado, conducción pura, pero da 2667 W/m² por la ventana. Una ventana real de vidrio simple pierde unos 115 W/m² con el mismo salto de 20 °C: unas **23 veces menos**.'
       + '\n\nNo es un error de cuenta, es una hipótesis. Entre el aire y cada cara del vidrio hay una **película de aire quieto** que transfiere {{pQ|calor}} por convección y radiación. Esas dos películas tienen mucha más {{pR|resistencia}} que los 6 mm de vidrio.'
-      + '\n\nCon coeficientes típicos, {{ph|h}}int ≈ 8 y {{ph|h}}ext ≈ 25 W/(m²·K):'
+      + '\n\nCon coeficientes típicos, $h_{\\text{int}} \\approx 8$ y $h_{\\text{ext}} \\approx 25$ W/(m²·K):'
       + '\n\n- la ventana pasa de 0,00375 a **0,086 K/W**;'
       + '\n- haciendo lo mismo en la pared opaca, la pérdida total cae de 5400 W a **unos 295 W**;'
       + '\n- el salto a través del ladrillo de (b) sería de **1,5 °C** (unos 3,6 °C con las películas de las dos caras del ladrillo).'
       + '\n\nSe entrega lo que pide el enunciado, con conducción pura, y se deja asentada la diferencia: el modelo sirve para practicar serie y paralelo, no para dimensionar una calefacción.',
     formula: [
       '\\dot Q = h\\,A\\,(T_{\\text{sup}} - T_{\\text{aire}}) \\;\\Rightarrow\\; R_{\\text{película}} = \\frac{1}{h\\,A}',
-      'R_{\\text{ventana}} = \\frac{1}{8 \\cdot 2} + 0{,}00375 + \\frac{1}{25 \\cdot 2} = \\hl{0{,}086}\\ \\text{K/W}',
+      '\\begin{aligned} R_{\\text{ventana}} &= \\frac{1}{8 \\cdot 2} + 0{,}00375 + \\frac{1}{25 \\cdot 2} \\\\ &= \\hl{0{,}086}\\ \\text{K/W} \\end{aligned}',
       '\\dot Q_{\\text{total}} \\approx \\hl{295}\\ \\text{W} \\;\\Rightarrow\\; \\Delta T_{\\text{ladrillo}} \\approx 1{,}5\\ \\text{°C}',
     ],
     simbolos: [
@@ -236,7 +239,7 @@ const PALETA = { T: 'pT', Q: 'pQ', R: 'pR', k: 'pk', e: 'pe', A: 'pA', H: 'pH', 
 const ECUACIONES = {
   fourier:   { label: 'Ley de Fourier',        tex: '\\dot Q = -k\\,A\\,\\frac{dT}{dx}' },
   resist:    { label: 'Resistencia térmica',   tex: 'R = \\frac{e}{k\\,A} \\qquad \\Delta T = \\dot Q\\,R' },
-  serie:     { label: 'Serie y paralelo',      tex: 'R_{\\text{serie}} = R_1 + R_2 \\qquad \\dot Q_{\\text{par}} = \\dot Q_1 + \\dot Q_2' },
+  serie:     { label: 'Serie y paralelo',      tex: '\\begin{gathered} R_{\\text{serie}} = R_1 + R_2 \\\\ \\dot Q_{\\text{par}} = \\dot Q_1 + \\dot Q_2 \\end{gathered}' },
   balance:   { label: 'Balance estacionario',  tex: '\\dot Q_{\\text{entra}} = \\dot Q_{\\text{sale}}' },
   entalpia:  { label: 'Entalpía',              tex: 'Q_P = \\Delta H' },
   latente:   { label: 'Cambio de fase',        tex: 'Q = m\\,L_f' },

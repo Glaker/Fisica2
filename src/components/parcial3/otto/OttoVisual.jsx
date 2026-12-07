@@ -6,7 +6,7 @@ import {
   ControlRecorrido, Deslizador, Grupo,
 } from '../graficos'
 import {
-  COL, CICLO, ETAPAS, P1, P3, R_COMP, R_LIMITE, T1, T_MAX_EJ, CV, CP, NR, N_MOL,
+  COL, CICLO, ETAPAS, GAMMA, P1, P3, R_COMP, R_LIMITE, T1, T_MAX_EJ, CV, CP, NR, N_MOL,
   ciclo, cicloConTmax, etaOtto, esAdiabatica, muestras, puntoEn,
 } from './datos'
 
@@ -376,7 +376,14 @@ function DiagramaTS({ ancho, alto, c, invertido }) {
 // ═════════════════════════════════════════════════════════════════════════════
 const CURVA_ETA = Array.from({ length: 141 }, (_, j) => { const r = 1 + j * 0.05; return { r, e: etaOtto(r) } })
 
-function GraficoEta({ ancho, r, etaC, textoC, banda }) {
+// Cota de Carnot de los ciclos con el mismo k = P₃/P₂: T₃ = k·T₂ = k·T₁·r^(γ−1) ⇒ η_C(r) = 1 − r^(1−γ)/k
+const curvaCarnotK = k => CURVA_ETA.map(({ r }) => ({ r, e: 1 - r ** (1 - GAMMA) / k }))
+
+/*
+ * etaC + textoC: Carnot como línea horizontal (ciclo con focos fijos).
+ * kCarnot: en lugar de la línea, curva de la cota de Carnot de los ciclos con el mismo P₃/P₂.
+ */
+function GraficoEta({ ancho, r, etaC, textoC, banda, kCarnot }) {
   const w = ancho, h = Math.round(clamp(ancho * 0.42, 170, 215))
   const m = { l: 40, r: 10, t: 24, b: 34 }
   const sx = escala([1, 8], [m.l, w - m.r])
@@ -408,8 +415,11 @@ function GraficoEta({ ancho, r, etaC, textoC, banda }) {
             </text>
           </g>
         )}
-        {etaC < 1 && (
+        {kCarnot == null && etaC < 1 && (
           <line x1={m.l} x2={w - m.r} y1={sy(etaC)} y2={sy(etaC)} stroke={COL.carnot} strokeWidth={2} strokeDasharray="7 4" />
+        )}
+        {kCarnot != null && (
+          <path d={ruta(curvaCarnotK(kCarnot), sx, sy, 'r', 'e')} fill="none" stroke={COL.carnot} strokeWidth={2} strokeDasharray="7 4" />
         )}
         <path d={ruta(CURVA_ETA, sx, sy, 'r', 'e')} fill="none" stroke={COL.eta} strokeWidth={2.6} />
         {lejosDel2 && (
@@ -422,6 +432,18 @@ function GraficoEta({ ancho, r, etaC, textoC, banda }) {
         )}
         <line x1={sx(r)} x2={sx(r)} y1={sy(eta)} y2={sy(0)} stroke={COL.r} strokeDasharray="2 3" />
         <line x1={sx(r)} x2={m.l} y1={sy(eta)} y2={sy(eta)} stroke={COL.eta} strokeDasharray="2 3" />
+        {kCarnot != null && (
+          <g>
+            <line x1={sx(r)} x2={sx(r)} y1={sy(etaC)} y2={sy(eta)} stroke={COL.carnot} strokeDasharray="2 3" />
+            <circle cx={sx(r)} cy={sy(etaC)} r={5} fill="#fff" stroke={COL.carnot} strokeWidth={2} />
+            {/* a la izquierda del punto (la curva sube hacia la derecha); si no hay lugar, arriba. Halo blanco sobre la curva */}
+            <text x={sx(r) - 100 > m.l ? sx(r) - 9 : sx(r) + 6} y={sy(etaC) - (sx(r) - 100 > m.l ? 6 : 18)}
+                  textAnchor={sx(r) - 100 > m.l ? 'end' : 'start'} className="ot-rotulo" fill={COL.carnot} fontWeight="700"
+                  stroke="#fff" strokeWidth={4} paintOrder="stroke" strokeLinejoin="round">
+              Carnot: {fmt(etaC * 100, 1)} %
+            </text>
+          </g>
+        )}
         <circle cx={sx(r)} cy={sy(eta)} r={6} fill={COL.eta} stroke="#fff" strokeWidth={2} />
         <text x={sx(r) + 9} y={sy(eta) + 16} className="ot-rotulo" fill={COL.eta} fontWeight="700">
           r = {fmt(r, 2)} → η = {fmt(eta * 100, 1)} %
@@ -740,8 +762,8 @@ export default function OttoVisual({ paso }) {
         </div>
         <DiagramaPV ancho={ancho} alto={altoPV(true)} c={c} cRef={esEjercicio ? null : CICLO} sombra="ciclo" />
         <BarraEnergia c={c} />
-        <GraficoEta ancho={ancho} r={r} etaC={c.etaCarnot}
-                    textoC={`Carnot entre ${T1} K y ${fmt(c.estados[2].T, 0)} K: ${fmt(c.etaCarnot * 100, 1)} %`} />
+        <GraficoEta ancho={ancho} r={r} etaC={c.etaCarnot} kCarnot={k}
+                    textoC={<>Carnot entre T₁ y T₃ del mismo ciclo (η = 1 − r<sup>1−γ</sup>/k)</>} />
         <p className="ot-leyenda">
           Mové P₃: el ciclo crece o se achica, W y Q<sub>abs</sub> cambian juntos y <strong>η no se mueve</strong>.
           Mové r: η cambia. La cota de Carnot sí depende de las temperaturas.

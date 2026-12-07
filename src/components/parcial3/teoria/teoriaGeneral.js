@@ -31,7 +31,7 @@ export const SECCIONES = [
       + '\n\n**Por qué $\\beta \\approx 2\\alpha$ y $\\gamma \\approx 3\\alpha$:** un cuadrado de lado $L_0$ pasa a tener lado $L_0(1 + \\alpha\\Delta T)$, y su área es $A_0(1 + \\alpha\\Delta T)^2 = A_0(1 + 2\\alpha\\Delta T + \\alpha^2\\Delta T^2)$. Como $\\alpha \\sim 10^{-5}$ K⁻¹, el término $\\alpha^2\\Delta T^2$ es despreciable y queda $\\Delta A \\approx 2\\alpha A_0\\Delta T$. Con un cubo, $(1 + \\alpha\\Delta T)^3 \\approx 1 + 3\\alpha\\Delta T$. Vale para materiales isótropos (que se dilatan igual en todas direcciones).',
     cuandoSirve: 'Juntas de dilatación en puentes y vías, tapas de frascos que se aflojan con agua caliente, bimetales de los termostatos. En líquidos solo tiene sentido $\\gamma$. Un agujero en una placa se agranda al calentarla, como si fuera del mismo material.'
       + '\n\n**El agua es anómala entre 0 y 4 °C:** al calentarse en ese rango se **contrae**, y tiene su densidad máxima a 4 °C. Por eso un lago se congela desde arriba: el agua a 4 °C, más densa, queda en el fondo, y el hielo (todavía menos denso) flota y aísla al resto. La causa son los puentes de hidrógeno, que en el hielo y en el agua fría arman una estructura abierta.',
-    enElParcial: { texto: 'En el balde del ejercicio 2 el hielo flota sobre el agua por esta anomalía; la misma que hace que la línea de fusión del agua tenga pendiente negativa.' },
+    enElParcial: { texto: 'En el balde del ejercicio 2 el hielo flota porque es menos denso que el agua líquida. Tiene la misma causa que la anomalía entre 0 y 4 °C (la estructura abierta de puentes de hidrógeno), y es lo que hace que la línea de fusión del agua tenga pendiente negativa.' },
   },
   {
     id: 'gases-reales',
@@ -60,10 +60,11 @@ export const SECCIONES = [
     titulo: 'Procesos reversibles, irreversibles y cuasiestáticos',
     queDice: '- **Cuasiestático:** tan lento que el sistema pasa por una sucesión de estados de equilibrio. Sus variables ($P$, $V$, $T$) están definidas en todo momento y el proceso se puede dibujar como una curva.'
       + '\n- **Reversible:** cuasiestático y sin disipación. Se puede invertir y dejar al sistema **y al entorno** exactamente como estaban.'
+      + '\n- **Internamente reversible:** el sistema pasa por estados de equilibrio y sin rozamiento, pero el intercambio de calor con el entorno puede ser irreversible (salto finito de temperatura). Es el caso de los ciclos ideales como el Otto.'
       + '\n- **Irreversible:** todos los procesos reales. Fuentes típicas: rozamiento, calor que pasa con una diferencia finita de temperatura, expansión libre, mezcla de sustancias, combustión.',
     deDondeViene: 'El reversible es una idealización, un límite al que los procesos reales se acercan. Lo que lo caracteriza es la entropía: en un proceso reversible la entropía del universo no cambia; en uno irreversible aumenta.',
     cuandoSirve: 'Cuasiestático no alcanza para ser reversible. La conducción a través de una pared puede ser lentísima y estacionaria, pero es irreversible: el calor baja de temperatura. Por eso, para calcular $\\Delta S$ de un proceso irreversible, se busca un camino reversible imaginario entre los mismos estados.',
-    enElParcial: { texto: 'Ejercicio 1: el ciclo Otto ideal es reversible (sus cuatro etapas son cuasiestáticas y sin rozamiento). Ejercicio 2: la pérdida por la pared es irreversible; los 5400 W que pasan de 0 °C a −20 °C generan unos 1,56 W/K de entropía.' },
+    enElParcial: { texto: 'Ejercicio 1: el Otto ideal es internamente reversible. Para ser totalmente reversible, el calor tendría que intercambiarse con infinitos focos, cada uno a la temperatura del gas en ese instante; con dos focos fijos a 1500 K y 600 K no lo es (desigualdad de Clausius: −0,638 kJ/K < 0). Ejercicio 2: la pérdida por la pared es irreversible; los 5400 W que pasan de 0 °C a −20 °C generan unos 1,56 W/K de entropía.' },
   },
   {
     id: 'procesos-gas-ideal',

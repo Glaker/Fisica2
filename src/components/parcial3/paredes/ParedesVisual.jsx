@@ -415,15 +415,22 @@ function RepartoAreaCalor({ r }) {
 function Planta({ ancho, A }) {
   const w = ancho
   const lado = Math.round(clamp(w * 0.42, 120, 170))
-  const h = lado + 108
+  const h = lado + 124
   const x0 = (w - lado) / 2, y0 = 46, x1 = x0 + lado, y1 = y0 + lado
   const nParedes = clamp(Math.round(A / 12), 1, 3)
   const conTecho = A > 44
+  // Área de cada pared activa (con techo: tres paredes de 12 m² y el resto es techo) y el calor que
+  // entra por cada una, en proporción a su área (mismo ΔT y mismo ladrillo en todas)
+  const aTecho = conTecho ? A - 36 : 0
+  const aPared = conTecho ? 12 : A / nParedes
+  const qPared = Q_TOTAL * aPared / A
+  const qTecho = Q_TOTAL * aTecho / A
+  const ym = (y0 + y1) / 2
   // paredes interiores: derecha, abajo, izquierda (en ese orden se van sumando)
   const paredes = [
-    { id: 'der', a: [x1, y0], b: [x1, y1], flecha: [[x1 + 34, (y0 + y1) / 2], [x1 + 6, (y0 + y1) / 2]], txt: [x1 + 8, y0 - 6, 'start'] },
-    { id: 'aba', a: [x0, y1], b: [x1, y1], flecha: [[(x0 + x1) / 2, y1 + 34], [(x0 + x1) / 2, y1 + 6]] },
-    { id: 'izq', a: [x0, y0], b: [x0, y1], flecha: [[x0 - 34, (y0 + y1) / 2], [x0 - 6, (y0 + y1) / 2]] },
+    { id: 'der', a: [x1, y0], b: [x1, y1], flecha: [[x1 + 34, ym], [x1 + 6, ym]], txt: [x1 + 10, ym + 18, 'start'] },
+    { id: 'aba', a: [x0, y1], b: [x1, y1], flecha: [[(x0 + x1) / 2, y1 + 34], [(x0 + x1) / 2, y1 + 6]], txt: [(x0 + x1) / 2 + 9, y1 + 30, 'start'] },
+    { id: 'izq', a: [x0, y0], b: [x0, y1], flecha: [[x0 - 34, ym], [x0 - 6, ym]], txt: [x0 - 10, ym + 18, 'end'] },
   ]
   const tv = tVecinas(A)
   const xv0 = x0 + lado * 0.25, xv1 = x0 + lado * 0.75
@@ -442,7 +449,9 @@ function Planta({ ancho, A }) {
       <line x1={xv0} x2={xv1} y1={y0} y2={y0} stroke="#4fa3c7" strokeWidth={3} />
       <Flecha x1={(x0 + x1) / 2} y1={y0 + 30} x2={(x0 + x1) / 2} y2={y0 - 18} color={COL.Q} ancho={6} />
       <text x={(x0 + x1) / 2 + 10} y={16} className="ot-rotulo-w" fill={COL.Q}>{fmt(Q_TOTAL, 0)} W salen</text>
-      <text x={(x0 + x1) / 2 + 9} y={y1 + 30} className="ot-rotulo-w" fill={COL.Q}>{fmt(Q_TOTAL, 0)} W entran</text>
+      <text x={(x0 + x1) / 2} y={y1 + 52} textAnchor="middle" className="ot-rotulo-w" fill={COL.Q}>
+        Total: {fmt(Q_TOTAL, 0)} W entran por el ladrillo
+      </text>
       {/* paredes interiores */}
       {paredes.map((p, i) => {
         const activa = i < nParedes
@@ -453,14 +462,17 @@ function Planta({ ancho, A }) {
                   strokeDasharray={activa ? undefined : '4 4'} />
             {activa && <Flecha x1={p.flecha[0][0]} y1={p.flecha[0][1]} x2={p.flecha[1][0]} y2={p.flecha[1][1]}
                                color={COL.Q} ancho={3} />}
+            {activa && <text x={p.txt[0]} y={p.txt[1]} textAnchor={p.txt[2]} className="ot-rotulo-w" fill={COL.Q}>
+              {fmt(qPared, 0)} W
+            </text>}
           </g>
         )
       })}
       <text x={(x0 + x1) / 2} y={y0 + lado * 0.58} textAnchor="middle" className="ot-rotulo-w" fill="#37474f">0 °C</text>
       <text x={(x0 + x1) / 2} y={y0 + lado * 0.58 + 15} textAnchor="middle" className="ot-marca">4 m × 4 m</text>
-      {conTecho && <text x={(x0 + x1) / 2} y={y0 + lado * 0.58 + 30} textAnchor="middle" className="ot-marca" fill={COL.T}>+ techo 16 m²</text>}
+      {conTecho && <text x={(x0 + x1) / 2} y={y0 + lado * 0.58 + 30} textAnchor="middle" className="ot-marca" fill={COL.T}>+ techo {fmt(aTecho, 0)} m²: {fmt(qTecho, 0)} W</text>}
       <text x={8} y={h - 3} className="ot-marca">
-        ladrillo {nParedes === 1 ? '1 pared' : `${nParedes} paredes`}{conTecho ? ' + techo' : ''} · gris: adiabática
+        ladrillo {nParedes === 1 ? '1 pared' : `${nParedes} paredes`} de {fmt(aPared, 0)} m²{conTecho ? ' + techo' : ''} · gris: adiabática
       </text>
     </svg>
   )

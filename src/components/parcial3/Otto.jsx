@@ -19,7 +19,8 @@ const PASOS = [
       + '\n\nCon la ecuación de estado en el estado 1 sale la cantidad de gas. Conviene guardar el producto $nR$: como el sistema es cerrado, sirve para los cuatro estados.',
     formula: [
       'r = \\frac{V_1}{V_2} = \\frac{1{,}2}{0{,}6} = \\hl{2}',
-      '\\eq{gas}{PV = nRT} \\;\\Rightarrow\\; nR = \\frac{P_1 V_1}{T_1} = \\frac{1\\,013\\,250 \\cdot 1{,}2}{600} = \\hl{2026{,}5}\\ \\text{J/K}',
+      '\\eq{gas}{PV = nRT} \\;\\Rightarrow\\; nR = \\frac{P_1 V_1}{T_1}',
+      'nR = \\frac{1\\,013\\,250 \\cdot 1{,}2}{600} = \\hl{2026{,}5}\\ \\text{J/K}',
       'n = \\frac{2026{,}5}{8{,}314} = \\hl{243{,}7}\\ \\text{mol}',
     ],
     simbolos: [
@@ -46,8 +47,10 @@ const PASOS = [
       + '\n\nDe ahí salen los dos calores específicos y su cociente {{tgamma|γ}}, que es el exponente de las adiabáticas.'
       + '\n\nComo $\\gamma > 1$, la adiabática es más empinada que la isoterma: si se comprime sin que el {{tQ|calor}} pueda salir, el gas se calienta y la presión sube más (en el gráfico, 31,75 atm contra 20 atm).',
     formula: [
-      'U = \\tfrac{3}{2}\\, nRT \\;\\Rightarrow\\; c_V = \\frac{1}{n}\\frac{dU}{dT} = \\tfrac{3}{2}R = \\hl{12{,}47}\\ \\text{J/(mol}\\cdot\\text{K)}',
-      'c_P - c_V = R \\;\\Rightarrow\\; c_P = \\tfrac{5}{2}R = \\hl{20{,}79}\\ \\text{J/(mol}\\cdot\\text{K)}',
+      'U = \\tfrac{3}{2}\\, nRT \\;\\Rightarrow\\; c_V = \\frac{1}{n}\\frac{dU}{dT} = \\tfrac{3}{2}R',
+      'c_V = \\hl{12{,}47}\\ \\text{J/(mol}\\cdot\\text{K)}',
+      'c_P - c_V = R \\;\\Rightarrow\\; c_P = \\tfrac{5}{2}R',
+      'c_P = \\hl{20{,}79}\\ \\text{J/(mol}\\cdot\\text{K)}',
       '\\gamma = \\frac{c_P}{c_V} = \\frac{5/2}{3/2} = \\hl{\\tfrac{5}{3}} \\approx 1{,}667',
     ],
     simbolos: [
@@ -98,7 +101,8 @@ const PASOS = [
       + '\n\nDe la {{eq_gas|ecuación de estado}} con $V$ y $n$ constantes, $P/T$ es constante (Gay-Lussac): la temperatura sube en la misma proporción que la presión, de 31,75 a 50 atm.'
       + '\n\nDa $T_3 = 1500$ K justo, que es $2{,}5\\,T_1$: la lectura $P_3 = 5P_1$ cierra con números exactos.',
     formula: [
-      '\\frac{P}{T} = \\frac{nR}{V} = \\text{cte} \\;\\Rightarrow\\; T_3 = T_2\\,\\frac{P_3}{P_2} = 952{,}4\\cdot\\frac{50}{31{,}75} = \\hl{1500}\\ \\text{K}',
+      '\\frac{P}{T} = \\frac{nR}{V} = \\text{cte} \\;\\Rightarrow\\; T_3 = T_2\\,\\frac{P_3}{P_2}',
+      'T_3 = 952{,}4\\cdot\\frac{50}{31{,}75} = \\hl{1500}\\ \\text{K}',
       'W_{23} = 0 \\;\\Rightarrow\\; Q_{23} = \\Delta U_{23}',
     ],
     simbolos: [
@@ -169,9 +173,9 @@ const PASOS = [
     texto: 'Sumando las cuatro etapas, la {{tU|energía interna}} vuelve exactamente a su valor inicial: $\\Delta U_{\\text{ciclo}} = 0$, porque el gas termina en el mismo estado y $U$ es función de estado. Por el {{eq_primer|primer principio}}, entonces, el {{tW|trabajo}} neto es igual al {{tQ|calor}} neto.'
       + '\n\nEn el plano P–V el {{tW|trabajo}} de cada etapa es el área bajo su curva (positiva si $V$ crece, negativa si decrece). Al sumar queda **el área encerrada por el ciclo**. Se recorre en sentido horario, por eso $W_{\\text{neto}} > 0$: es un motor.',
     formula: [
-      '\\Delta U_{\\text{ciclo}} = 1071{,}3 + 1664{,}4 - 1687{,}2 - 1048{,}5 = \\hl{0}',
+      '\\begin{aligned} \\Delta U_{\\text{ciclo}} &= 1071{,}3 + 1664{,}4 - 1687{,}2 - 1048{,}5 \\\\ &= \\hl{0} \\end{aligned}',
       '\\eq{primer}{\\Delta U = Q - W} = 0 \\;\\Rightarrow\\; W_{\\text{neto}} = Q_{\\text{neto}}',
-      'W_{\\text{neto}} = 1687{,}2 - 1071{,}3 = 1664{,}4 - 1048{,}5 = \\hl{615{,}9}\\ \\text{kJ}',
+      '\\begin{aligned} W_{\\text{neto}} &= 1687{,}2 - 1071{,}3 = 1664{,}4 - 1048{,}5 \\\\ &= \\hl{615{,}9}\\ \\text{kJ} \\end{aligned}',
     ],
     simbolos: [
       { simbolo: 'W_{\\text{neto}}', significado: '{{tW|Trabajo}} neto de una vuelta = área encerrada [J]' },
@@ -202,7 +206,8 @@ const PASOS = [
       { simbolo: 'Q_{\\text{ced}}',    significado: '{{tQ|Calor}} cedido, en 4→1 = −1048,5 kJ' },
     ],
     origen: 'Paso a paso: $|Q_{\\text{ced}}| = n c_V (T_4 - T_1)$ y $Q_{\\text{abs}} = n c_V (T_3 - T_2)$, y $n c_V$ se simplifica. De las adiabáticas, $T_1 = T_2\\, r^{1-\\gamma}$ y $T_4 = T_3\\, r^{1-\\gamma}$ con el mismo factor. Entonces $T_4 - T_1 = (T_3 - T_2)\\, r^{1-\\gamma}$ y el cociente es $r^{1-\\gamma}$.'
-      + '\n\nNo es una ley: es una fórmula propia del Otto ideal, deducida del primer principio y de las adiabáticas. Para otro ciclo (Diesel, Brayton) la fórmula cambia; la definición $\\eta = W_{\\text{neto}}/Q_{\\text{abs}}$ es la misma para cualquier motor.',
+      + '\n\nNo es una ley: es una fórmula propia del Otto ideal, deducida del primer principio y de las adiabáticas. Para otro ciclo (Diesel, Brayton) la fórmula cambia; la definición $\\eta = W_{\\text{neto}}/Q_{\\text{abs}}$ es la misma para cualquier motor.'
+      + '\n\nComo $T_1 = T_2\\,r^{1-\\gamma}$, también se puede escribir $\\eta = 1 - T_1/T_2 = 1 - 600/952{,}4 = 37{,}0$ %.',
     pregunta: {
       pregunta: '¿Por qué en los motores se busca aumentar la {{tr|relación de compresión}}? ¿Tiene límite?',
       respuesta: 'Porque $\\eta = 1 - r^{1-\\gamma}$ crece con {{tr|r}}. El límite práctico es la detonación: si la compresión calienta demasiado la mezcla, se enciende sola antes de la chispa. Por eso los motores nafteros andan en {{tr|r}} ≈ 8 a 12, y los Diesel, que encienden justamente por compresión, usan {{tr|r}} más altos.',
@@ -221,7 +226,7 @@ const PASOS = [
       '\\eq{carnot}{\\eta_{\\text{Carnot}} = 1 - \\frac{T_{\\text{mín}}}{T_{\\text{máx}}}} = 1 - \\frac{600}{1500} = \\hl{60{,}0\\ \\%}',
       '\\Delta S_{23} = n\\,c_V \\ln\\frac{T_3}{T_2} = \\hl{+1380{,}6}\\ \\text{J/K}',
       '\\Delta S_{41} = n\\,c_V \\ln\\frac{T_1}{T_4} = \\hl{-1380{,}6}\\ \\text{J/K}',
-      '\\oint \\frac{\\delta Q}{T_{\\text{foco}}} = \\frac{1664{,}4}{1500} - \\frac{1048{,}5}{600} = \\hl{-0{,}638}\\ \\text{kJ/K} < 0',
+      '\\begin{aligned} \\oint \\frac{\\delta Q}{T_{\\text{foco}}} &= \\frac{1664{,}4}{1500} - \\frac{1048{,}5}{600} \\\\ &= \\hl{-0{,}638}\\ \\text{kJ/K} < 0 \\end{aligned}',
     ],
     simbolos: [
       { simbolo: '\\eta_{\\text{Carnot}}', significado: '{{teta|Rendimiento}} de una máquina reversible entre dos focos' },
@@ -234,7 +239,7 @@ const PASOS = [
       + '\n\n**Desigualdad de Clausius:** si el {{tQ|calor}} se intercambiara con focos fijos a $T_{\\text{máx}}$ y $T_{\\text{mín}}$, el gas lo absorbería estando más frío que el foco y lo cedería estando más caliente: transferencias con un salto finito de temperatura, que son irreversibles. Por eso la integral da negativa; sería cero solo para un ciclo reversible entre esos focos.',
     pregunta: {
       pregunta: '¿Se puede comparar el Otto con una máquina de Carnot si no trabaja entre dos focos?',
-      respuesta: 'Sí, pero solo como cota. El teorema de Carnot dice que ninguna máquina que trabaje entre esas temperaturas extremas puede superar 1 − {{tT|T}}mín/{{tT|T}}máx. El Otto toma y cede {{tQ|calor}} a temperaturas intermedias, así que queda por debajo. No es que "el Otto reversible" daría 60 %: el Otto ideal ya es reversible y da 37 %.',
+      respuesta: 'Sí, pero solo como cota. El teorema de Carnot dice que ninguna máquina que trabaje entre esas temperaturas extremas puede superar 1 − {{tT|T}}mín/{{tT|T}}máx. El Otto toma y cede {{tQ|calor}} a temperaturas intermedias, así que queda por debajo. No es que "el Otto hecho reversible" daría 60 %: el Otto ideal ya es internamente reversible (etapas cuasiestáticas y sin rozamiento) y da 37 %. Lo que lo deja por debajo es que intercambia calor a temperaturas intermedias, no en las extremas.',
     },
   },
 ]

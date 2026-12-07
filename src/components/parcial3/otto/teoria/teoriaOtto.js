@@ -8,7 +8,7 @@ export const SECCIONES = [
     titulo: 'Gas ideal y ecuación de estado',
     formula: ['PV = nRT', 'R = 8{,}314\\ \\text{J/(mol}\\cdot\\text{K)}'],
     queDice: 'Relaciona las tres variables de estado de un gas ideal: {{tP|presión}}, {{tV|volumen}} y {{tT|temperatura}} absoluta. Con $n$ fijo, conocer dos de ellas determina la tercera. Casos particulares: a $T$ constante $PV$ es constante (Boyle), a $V$ constante $P/T$ es constante (Gay-Lussac), a $P$ constante $V/T$ es constante (Charles).',
-    deDondeViene: 'Es experimental: resume las leyes de Boyle, Charles y Gay-Lussac. La teoría cinética la justifica con un modelo de partículas puntuales que no interactúan salvo en choques elásticos: la presión es el promedio de los choques contra las paredes y la temperatura mide la energía cinética media.',
+    deDondeViene: 'Es experimental: resume las leyes de Boyle, Charles, Gay-Lussac y Avogadro; esta última aporta que el volumen es proporcional a $n$. La teoría cinética la justifica con un modelo de partículas puntuales que no interactúan salvo en choques elásticos: la presión es el promedio de los choques contra las paredes y la temperatura mide la energía cinética media.',
     cuandoSirve: 'Para gases a baja densidad: presiones moderadas y temperaturas lejos de la condensación. Falla cuando las moléculas están tan cerca que importan su tamaño y sus atracciones (gas real, Van der Waals). La temperatura siempre en kelvin, la presión en Pa y el volumen en m³ para que $PV$ dé joules.',
     enElParcial: { texto: 'Con el estado 1 se calculó nR = P₁V₁/T₁ = 2026,5 J/K (n = 243,7 mol), que sirve para los cuatro estados porque el sistema es cerrado.', paso: 1 },
   },
@@ -83,7 +83,7 @@ export const SECCIONES = [
     deDondeViene: 'Se demuestra con el segundo principio: si una máquina superara a la de Carnot, se la combina con un Carnot funcionando al revés y el conjunto violaría Kelvin-Planck o Clausius. La fórmula sale de calcular el ciclo de Carnot con un gas ideal: $Q_c/T_c = |Q_f|/T_f$.',
     cuandoSirve: 'Da el techo teórico de cualquier motor entre dos temperaturas. Para un ciclo que intercambia {{tQ|calor}} a temperaturas variables (como el Otto) no da "su" rendimiento reversible, sino una cota usando las temperaturas extremas.',
     enElParcial: { texto: 'Entre 600 K y 1500 K: $\\eta_{\\text{Carnot}} = 60{,}0$ % $> \\eta_{\\text{Otto}} = 37{,}0$ %. El Otto alcanza el 62 % del máximo.', paso: 9 },
-    nota: 'Para mejorar un Carnot hay que bajar $T_f$ o subir $T_c$. En un Otto, en cambio, el {{teta|rendimiento}} no depende de las temperaturas sino de $r$.',
+    nota: 'Para mejorar un Carnot hay que bajar $T_f$ o subir $T_c$. En el Otto el {{teta|rendimiento}} no depende de la temperatura máxima ni de cuánto {{tQ|calor}} se entregue, sino de $r$. De hecho $\\eta = 1 - r^{1-\\gamma} = 1 - T_1/T_2$: una fórmula \'tipo Carnot\' con las temperaturas del principio y del final de la compresión.',
   },
   {
     id: 'entropia',
@@ -170,6 +170,11 @@ export const PREGUNTAS = [
   {
     pregunta: '¿Qué indica la desigualdad de Clausius cuando da menor que cero?',
     respuesta: 'Que en el ciclo hay procesos irreversibles: se genera {{tS|entropía}}. En el ejercicio, si el {{tQ|calor}} se intercambiara con focos fijos a 1500 K y 600 K, el gas lo recibiría estando más frío que el foco y lo cedería estando más caliente: son pasajes de {{tQ|calor}} con salto finito de temperatura, que son irreversibles. Si fuera igual a cero, el ciclo sería reversible.',
+    tema: 'Entropía',
+  },
+  {
+    pregunta: '¿El ciclo Otto ideal es reversible?',
+    respuesta: 'Internamente sí: sus cuatro etapas son cuasiestáticas y sin rozamiento, y por eso la entropía del gas vuelve a su valor en el ciclo. Pero si el calor se intercambia con dos focos fijos (1500 K y 600 K), el gas lo recibe estando más frío que el foco y lo cede estando más caliente: eso es irreversible y la desigualdad de Clausius da negativa (−0,638 kJ/K). Solo sería totalmente reversible con infinitos focos, cada uno a la temperatura del gas en ese momento.',
     tema: 'Entropía',
   },
   {
