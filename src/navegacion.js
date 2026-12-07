@@ -36,19 +36,32 @@ export const PARCIALES = [
       { id: 'teoria', label: 'Teoría general',       separado: true,  desc: 'Maxwell, Lorentz, dipolo, materia' },
     ],
   },
+  {
+    id: 3,
+    slug: 'parcial3',
+    label: 'Parcial 3 · Termodinámica',
+    corto: 'Parcial 3',
+    cubre: 'Ciclo Otto, conducción y calorimetría',
+    tabs: [
+      { id: '1',      label: '1) Ciclo Otto',        ejercicio: true, origen: '1', desc: 'gas monoatómico, rendimiento y Carnot' },
+      { id: '2',      label: '2) Paredes y balde',   ejercicio: true, origen: '2', desc: 'conducción en serie y paralelo, cambio de fase' },
+      { id: 'teoria', label: 'Teoría general',       separado: true,  desc: 'principios, entropía, calorimetría, transmisión del calor' },
+    ],
+  },
 ]
 
-// Parcial que todavía no está: aparece deshabilitado en el header y en la landing
-export const PARCIAL_PROXIMO = { id: 3, label: 'Parcial 3' }
+// Parciales con pestañas de ejercicio (Parcial 2 y 3): navegación lateral con sub-pestañas
+export const tieneEjercicios = parcial => parcial.tabs.some(t => t.ejercicio)
 
-// Pestañas internas de cada ejercicio del Parcial 2
+// Pestañas internas de cada ejercicio (Parciales 2 y 3)
 export const SECCIONES_EJERCICIO = [
   { id: 'enunciado',  label: 'Enunciado' },
   { id: 'resolucion', label: 'Resolución' },
   { id: 'teoria',     label: 'Teoría y preguntas' },
 ]
 
-export const RUTA_SIMULACRO = '/parcial2/teoria/simulacro'
+// Simulacro con las preguntas de todo el parcial (cuelga de su teoría general)
+export const rutaSimulacro = parcial => `/${parcial.slug}/teoria/simulacro`
 
 // Vistas de las preguntas de una teoría: lista, configuración del simulacro y simulacro en curso.
 // Cuelgan de la ruta de la teoría: .../teoria, .../teoria/simulacro, .../teoria/simulacro/curso

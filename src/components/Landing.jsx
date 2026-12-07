@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { PARCIALES, PARCIAL_PROXIMO, PARTICIPANTES, RUTA_SIMULACRO } from '../navegacion'
+import { PARCIALES, PARTICIPANTES, rutaSimulacro } from '../navegacion'
 import { navegar } from '../router'
 import './Landing.css'
 
@@ -7,6 +7,7 @@ import './Landing.css'
 const TARJETAS = {
   1: { clase: 'lp-card--p1', entrada: '/parcial1/conductores' },
   2: { clase: 'lp-card--p2', entrada: '/parcial2/1a/enunciado' },
+  3: { clase: 'lp-card--p3', entrada: '/parcial3/1/enunciado' },
 }
 
 // Portada: título, datos del grupo y los parciales con links directos a cada sección
@@ -43,12 +44,6 @@ export default function Landing() {
 
         <div className="landing-parciales">
           {PARCIALES.map(p => <TarjetaParcial key={p.id} parcial={p} />)}
-
-          <section className="lp-card lp-card--proximo" aria-disabled="true">
-            <span className="lp-card-num">{PARCIAL_PROXIMO.id}</span>
-            <h2 className="lp-card-titulo">{PARCIAL_PROXIMO.label}</h2>
-            <p className="lp-card-cubre">Próximamente</p>
-          </section>
         </div>
       </main>
     </div>
@@ -62,6 +57,8 @@ function TarjetaParcial({ parcial: p }) {
   const entrar = () => navegar(entrada)
   const frenar = e => e.stopPropagation()
   const [, tema] = p.label.split(' · ')
+  // Cuestionario: simulacro de todo el parcial, si tiene teoría general (Parciales 2 y 3)
+  const conSimulacro = p.tabs.some(t => t.id === 'teoria')
 
   return (
     <section
@@ -88,8 +85,8 @@ function TarjetaParcial({ parcial: p }) {
         ))}
       </ul>
 
-      {p.id === 2 && (
-        <a className="landing-destacado" href={`#${RUTA_SIMULACRO}`} onClick={frenar}>
+      {conSimulacro && (
+        <a className="landing-destacado" href={`#${rutaSimulacro(p)}`} onClick={frenar}>
           Cuestionario →
         </a>
       )}

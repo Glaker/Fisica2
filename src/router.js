@@ -1,7 +1,8 @@
 import { createContext, useSyncExternalStore } from 'react'
 
 // Navegación con el hash de la URL: #/, #/parcial1/<pestaña>, #/parcial2/1b/resolucion/3,
-// #/parcial2/teoria, #/parcial2/teoria/simulacro, #/parcial2/1b/teoria/simulacro/curso.
+// #/parcial3/1/enunciado, #/<parcial>/teoria, #/<parcial>/teoria/simulacro,
+// #/parcial2/1b/teoria/simulacro/curso (Parciales 2 y 3 comparten esta forma).
 // El botón "atrás" funciona, recargar no pierde la posición y se pueden pasar links directos.
 
 const oyentes = new Set()
@@ -34,5 +35,5 @@ export function useRuta() {
   return useSyncExternalStore(suscribir, rutaActual)
 }
 
-// Datos de la ruta que necesitan las páginas del Parcial 2 (ejercicio, pestaña interna, paso, simulacro)
+// Datos de la ruta que necesitan las páginas de los Parciales 2 y 3 (ejercicio, pestaña interna, paso, simulacro)
 export const RutaContext = createContext(null)

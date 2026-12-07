@@ -170,6 +170,13 @@
   --halo: rgba(106,76,147,.24);
 }
 
+/* Parcial 3 (Termodinámica): sigue el giro índigo → violeta hacia un frambuesa cálido */
+.lp-card--p3 {
+  --acento: #a8325e;
+  --acento-2: #cf6690;
+  --halo: rgba(168,50,94,.22);
+}
+
 /* Número grande de fondo */
 .lp-card-num {
   position: absolute;
@@ -181,22 +188,6 @@
   color: var(--acento);
   opacity: .07;
   pointer-events: none;
-}
-
-.lp-card--proximo {
-  --acento: #9aa0b4;
-  --acento-2: #c3c7d4;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  background: rgba(255,255,255,.4);
-  border: 1.5px dashed #c3c7d4;
-  box-shadow: none;
-  opacity: .7;
-}
-
-.lp-card--proximo::before {
-  display: none;
 }
 
 .lp-card--activa {
@@ -227,10 +218,6 @@
 
 .lp-card--p1 .lp-card-titulo {
   color: #1a237e;
-}
-
-.lp-card--proximo .lp-card-titulo {
-  color: #6b7080;
 }
 
 .lp-card-cubre {
