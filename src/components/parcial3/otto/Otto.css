@@ -1,0 +1,13 @@
+/* ── Colores por magnitud del Parcial 3 (PALETA de Otto.jsx; mismos valores que COL en datos.js) ── */
+.mc-tP     { color: #3949ab; }   /* presión P          */
+.mc-tV     { color: #00838f; }   /* volumen V          */
+.mc-tT     { color: #ef6c00; }   /* temperatura T      */
+.mc-tQ     { color: #c62828; }   /* calor Q            */
+.mc-tW     { color: #2e7d32; }   /* trabajo W          */
+.mc-tU     { color: #8e24aa; }   /* energía interna U  */
+.mc-teta   { color: #ad1457; }   /* rendimiento η      */
+.mc-tgamma { color: #6d4c41; }   /* γ                  */
+.mc-tr     { color: #0277bd; }   /* relación r         */
+.mc-tS     { color: #546e7a; }   /* entropía S         */
+
+/* El resto de los estilos del visual (prefijo ot-) es común al Parcial 3: ver ../graficos.css */

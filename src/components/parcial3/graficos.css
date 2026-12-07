@@ -1,0 +1,269 @@
+/* ── Gráficos y controles de los visuales del Parcial 3 (Otto y paredes) ──────────── */
+.ot-visual {
+  display: flex;
+  flex-direction: column;
+  gap: .7rem;
+  min-width: 0;
+}
+
+.ot-svg {
+  display: block;
+  overflow: visible;
+  font-family: inherit;
+  user-select: none;
+}
+
+.ot-marca {
+  font-size: 11px;
+  fill: #666;
+}
+
+.ot-eje-titulo {
+  font-size: 11.5px;
+  font-weight: 600;
+  fill: #444;
+}
+
+.ot-rotulo {
+  font-size: 11px;
+}
+
+.ot-rotulo-w {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ot-estado {
+  font-size: 14px;
+  font-weight: 800;
+  fill: #222;
+  paint-order: stroke;
+  stroke: #fafafa;
+  stroke-width: 3px;
+}
+
+/* Anillo del estado destacado */
+.ot-pulso {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ot-pulso 1.6s ease-in-out infinite;
+}
+
+@keyframes ot-pulso {
+  0%, 100% { transform: scale(1);    opacity: 1; }
+  50%      { transform: scale(1.25); opacity: .55; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ot-pulso { animation: none; }
+}
+
+/* Controles */
+.ot-controles {
+  margin-bottom: 0;
+  gap: .5rem;
+}
+
+.ot-play {
+  min-width: 6.2rem;
+  padding: .4rem .7rem;
+}
+
+.ot-porcentaje {
+  min-width: 2.8rem;
+  text-align: right;
+  font-size: .85rem;
+  color: #555;
+}
+
+.ot-ayuda {
+  font-size: .76rem;
+  color: #6b7080;
+}
+
+.ot-deslizador .fs-z-label {
+  min-width: 8.2rem;
+  font-weight: 700;
+}
+
+.ot-botones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem .75rem;
+}
+
+.ot-botones .tab-btn {
+  padding: .35rem .7rem;
+  font-size: .82rem;
+}
+
+.ot-segmentado {
+  display: flex;
+  gap: .25rem;
+}
+
+/* Leyenda del gráfico (texto corto que dice qué mirar) */
+.ot-leyenda {
+  font-size: .84rem;
+  line-height: 1.55;
+  color: #444;
+  background: #fff;
+  border-left: 3px solid #ad1457;
+  border-radius: 0 8px 8px 0;
+  padding: .45rem .7rem;
+}
+
+/* Grupos de lecturas con título */
+.ot-grupo-titulo {
+  font-size: .74rem;
+  font-weight: 700;
+  color: #6b7080;
+  margin-bottom: .3rem;
+}
+
+/* Gráficos secundarios */
+.ot-grafico {
+  background: #fff;
+  border-radius: 10px;
+  padding: .55rem 0 .2rem;
+  box-shadow: 0 1px 4px rgba(30,42,120,.06);
+}
+
+.ot-grafico-titulo {
+  padding: 0 .7rem;
+  font-size: .82rem;
+  font-weight: 700;
+  color: #1a237e;
+}
+
+.ot-leyenda-graf {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .1rem 1rem;
+  list-style: none;
+  margin: .2rem 0 0;
+  padding: 0 .7rem;
+  font-size: .76rem;
+  color: #555;
+}
+
+.ot-leyenda-graf li {
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+}
+
+.ot-muestra {
+  display: inline-block;
+  width: 16px;
+  height: 4px;
+  border-radius: 2px;
+}
+
+.ot-muestra--punteada {
+  height: 0;
+  border-top: 2.5px dashed;
+  border-radius: 0;
+}
+
+.ot-barra-grupo {
+  cursor: pointer;
+}
+
+/* Barra de energía: Q_abs = W + |Q_ced| */
+.ot-energia {
+  background: #fff;
+  border-radius: 10px;
+  padding: .55rem .7rem;
+  box-shadow: 0 1px 4px rgba(30,42,120,.06);
+}
+
+.ot-energia-titulo {
+  font-size: .82rem;
+  font-weight: 700;
+  color: #1a237e;
+  margin-bottom: .35rem;
+}
+
+.ot-energia-barra {
+  display: flex;
+  height: 1.6rem;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.ot-energia-barra > div {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: .78rem;
+  font-weight: 700;
+  color: #fff;
+  transition: width .15s;
+}
+
+.ot-energia-pie {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .2rem 1rem;
+  margin-top: .3rem;
+  font-size: .78rem;
+  font-weight: 600;
+}
+
+/* Tabla de estados */
+.ot-tabla-wrap {
+  overflow-x: auto;
+}
+
+.ot-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: .82rem;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 1px 4px rgba(30,42,120,.06);
+}
+
+.ot-tabla th,
+.ot-tabla td {
+  padding: .3rem .55rem;
+  border-bottom: 1px solid #eef0f5;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.ot-tabla thead th {
+  background: #f3f4fa;
+  font-weight: 700;
+}
+
+.ot-tabla th[scope="row"],
+.ot-tabla thead th:first-child {
+  text-align: left;
+  font-weight: 400;
+}
+
+.ot-tabla-nombre {
+  color: #8a8f9e;
+  font-size: .74rem;
+}
+
+.ot-tabla .ot-falta {
+  color: #b0b4c3;
+}
+
+.ot-tabla .ot-nuevo {
+  background: #fff3b0;
+  font-weight: 700;
+}
+
+@media (max-width: 480px) {
+  .ot-tabla-nombre { display: none; }
+  .ot-deslizador .fs-z-label { min-width: 6.8rem; font-size: .85rem; }
+}

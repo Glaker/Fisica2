@@ -1,0 +1,180 @@
+// Teoría y preguntas del ejercicio 1 del Parcial 3 (ciclo Otto).
+// Formato de cada sección y pregunta: ver TeoriaApunte.jsx (parcial2/teoria).
+// enElParcial.paso es el número de paso (1-based) de la Resolución.
+
+export const SECCIONES = [
+  {
+    id: 'gas-ideal',
+    titulo: 'Gas ideal y ecuación de estado',
+    formula: ['PV = nRT', 'R = 8{,}314\\ \\text{J/(mol}\\cdot\\text{K)}'],
+    queDice: 'Relaciona las tres variables de estado de un gas ideal: {{tP|presión}}, {{tV|volumen}} y {{tT|temperatura}} absoluta. Con $n$ fijo, conocer dos de ellas determina la tercera. Casos particulares: a $T$ constante $PV$ es constante (Boyle), a $V$ constante $P/T$ es constante (Gay-Lussac), a $P$ constante $V/T$ es constante (Charles).',
+    deDondeViene: 'Es experimental: resume las leyes de Boyle, Charles y Gay-Lussac. La teoría cinética la justifica con un modelo de partículas puntuales que no interactúan salvo en choques elásticos: la presión es el promedio de los choques contra las paredes y la temperatura mide la energía cinética media.',
+    cuandoSirve: 'Para gases a baja densidad: presiones moderadas y temperaturas lejos de la condensación. Falla cuando las moléculas están tan cerca que importan su tamaño y sus atracciones (gas real, Van der Waals). La temperatura siempre en kelvin, la presión en Pa y el volumen en m³ para que $PV$ dé joules.',
+    enElParcial: { texto: 'Con el estado 1 se calculó nR = P₁V₁/T₁ = 2026,5 J/K (n = 243,7 mol), que sirve para los cuatro estados porque el sistema es cerrado.', paso: 1 },
+  },
+  {
+    id: 'energia-interna',
+    titulo: 'Energía interna y calor específico a volumen constante',
+    formula: ['U = \\tfrac{f}{2}\\, nRT', 'c_V = \\frac{1}{n}\\frac{dU}{dT} = \\tfrac{f}{2}R', '\\Delta U = n\\,c_V\\,\\Delta T'],
+    queDice: 'La {{tU|energía interna}} es la energía de las moléculas: cinética (traslación, rotación) y, en general, potencial de interacción. En un gas ideal no hay interacción, así que $U$ depende solo de $T$. Para un monoatómico ($f = 3$) $U = \\frac32 nRT$ y $c_V = \\frac32 R = 12{,}47$ J/(mol·K).',
+    deDondeViene: 'Del teorema de equipartición: cada grado de libertad cuadrático aporta $\\frac12 kT$ por molécula ($\\frac12 RT$ por mol). Un monoatómico solo se traslada (3 grados); un diatómico además rota (5 grados). Que $U$ dependa solo de $T$ lo mostró Joule con la expansión libre: el gas se expande contra el vacío sin cambiar de temperatura.',
+    cuandoSirve: 'Como $U$ es función de estado y solo depende de $T$, $\\Delta U = n c_V \\Delta T$ vale para **cualquier** proceso de un gas ideal, no solo a volumen constante: se puede calcular por un camino isocórico imaginario entre las mismas temperaturas.',
+    enElParcial: { texto: 'ΔU de las cuatro etapas: +1071,3 / +1664,4 / −1687,2 / −1048,5 kJ, todas con $n\\,c_V\\,\\Delta T$.', paso: 6 },
+  },
+  {
+    id: 'primer-principio',
+    titulo: 'Primer principio y trabajo de un gas',
+    formula: ['\\Delta U = Q - W', 'W = \\int_{V_i}^{V_f} P\\,dV'],
+    queDice: 'Conservación de la energía para un sistema: la {{tU|energía interna}} cambia por el {{tQ|calor}} que entra y el {{tW|trabajo}} que sale. Con el criterio del parcial, $Q > 0$ si el gas absorbe {{tQ|calor}} y $W > 0$ si el gas se expande (hace {{tW|trabajo}} sobre el entorno). En el plano P–V, el {{tW|trabajo}} es el área bajo la curva del proceso.',
+    deDondeViene: 'Es un principio, basado en la experiencia (Joule midió que {{tW|trabajo}} y {{tQ|calor}} son formas equivalentes de transferir energía). $W = \\int P\\,dV$ sale de que la fuerza sobre el pistón es $PA$ y el desplazamiento $dx$ barre un volumen $dV = A\\,dx$; vale para procesos cuasiestáticos, donde la presión está definida en todo momento.',
+    cuandoSirve: 'Siempre. $U$ es función de estado; $Q$ y $W$ no: dependen del camino. Casos típicos: isocórica ($W = 0$, $Q = \\Delta U$), adiabática ($Q = 0$, $W = -\\Delta U$), isoterma de gas ideal ($\\Delta U = 0$, $Q = W$), ciclo ($\\Delta U = 0$, $Q_{\\text{neto}} = W_{\\text{neto}}$).',
+    enElParcial: { texto: 'En el ciclo ΔU = 0 y W neto = Q neto = 615,9 kJ, el área encerrada en el diagrama P–V.', paso: 7 },
+  },
+  {
+    id: 'mayer',
+    titulo: 'Relación de Mayer',
+    formula: ['c_P - c_V = R', '\\gamma = \\frac{c_P}{c_V}'],
+    queDice: 'En un gas ideal, el calor específico a presión constante supera al de volumen constante exactamente en $R$. Monoatómico: $c_P = \\frac52 R$ y $\\gamma = \\frac53$. Diatómico: $c_P = \\frac72 R$ y $\\gamma = \\frac75$.',
+    deDondeViene: 'Del primer principio en una isobárica: $Q = n c_P \\Delta T$, $\\Delta U = n c_V \\Delta T$ y $W = P\\Delta V = nR\\Delta T$. Reemplazando en $\\Delta U = Q - W$ y dividiendo por $n\\Delta T$ queda $c_P = c_V + R$. La diferencia es el {{tW|trabajo}} de expansión: a presión constante parte del {{tQ|calor}} no calienta el gas sino que empuja el pistón.',
+    cuandoSirve: 'Para pasar de $c_V$ a $c_P$ y obtener $\\gamma$, el exponente de las adiabáticas. Solo vale para gases ideales; en sólidos y líquidos $c_P$ y $c_V$ son casi iguales porque se dilatan muy poco.',
+    enElParcial: { texto: 'Con $c_V = \\tfrac32 R$ se obtuvo $c_P = \\tfrac52 R$ y $\\gamma = 5/3$, y $R/c_V = \\gamma - 1$ se usó al deducir la adiabática.', paso: 2 },
+  },
+  {
+    id: 'adiabatica',
+    titulo: 'Proceso adiabático',
+    formula: ['PV^{\\gamma} = \\text{cte}', 'TV^{\\gamma-1} = \\text{cte}', 'W = \\frac{P_f V_f - P_i V_i}{1-\\gamma} = -n\\,c_V\\,\\Delta T'],
+    queDice: 'Proceso sin intercambio de {{tQ|calor}} ($Q = 0$). Todo el {{tW|trabajo}} se hace a costa de la {{tU|energía interna}}: al comprimir el gas se calienta y al expandirse se enfría. En el plano P–V la adiabática es más empinada que la isoterma, porque $\\gamma > 1$.',
+    deDondeViene: 'No es una ley: se deduce del primer principio con $Q = 0$, $dU = n c_V\\,dT$ y $\\delta W = \\frac{nRT}{V}dV$. Queda $\\frac{dT}{T} = -(\\gamma - 1)\\frac{dV}{V}$, que integrada da $TV^{\\gamma-1} = \\text{cte}$ y, con $PV = nRT$, $PV^\\gamma = \\text{cte}$.',
+    cuandoSirve: 'Procesos cuasiestáticos tan rápidos que no da tiempo a intercambiar {{tQ|calor}}, o con el sistema aislado: compresión y expansión en un motor, ondas de sonido. Si el proceso no es cuasiestático (expansión libre) también es $Q = 0$, pero no se cumple $PV^\\gamma = \\text{cte}$.',
+    enElParcial: { texto: '1→2: T₂ = 952,4 K y P₂ = 31,75 atm. 3→4: T₄ = 944,9 K y P₄ = 15,75 atm. El trabajo se calculó por los dos caminos como control.', paso: 3 },
+  },
+  {
+    id: 'ciclos',
+    titulo: 'Ciclos y rendimiento de un motor térmico',
+    formula: ['\\eta = \\frac{W_{\\text{neto}}}{Q_{\\text{abs}}} = 1 - \\frac{|Q_{\\text{ced}}|}{Q_{\\text{abs}}}'],
+    queDice: 'Un motor térmico funciona en ciclos: el fluido vuelve al estado inicial en cada vuelta, así que $\\Delta U = 0$ y $W_{\\text{neto}} = Q_{\\text{abs}} - |Q_{\\text{ced}}|$. El {{teta|rendimiento}} es la fracción del {{tQ|calor}} absorbido que sale como {{tW|trabajo}}. Un ciclo recorrido en sentido horario en el plano P–V es un motor; en sentido antihorario, una heladera o bomba de {{tQ|calor}}.',
+    deDondeViene: 'Es una definición (lo que se obtiene sobre lo que se paga). La segunda forma sale del primer principio aplicado al ciclo.',
+    cuandoSirve: 'Para cualquier motor. Por el segundo principio, $|Q_{\\text{ced}}|$ nunca puede ser cero: $\\eta < 1$ siempre.',
+    enElParcial: { texto: 'η = 615,9 / 1664,4 = 37,0 %.', paso: 8 },
+  },
+  {
+    id: 'otto',
+    titulo: 'El ciclo Otto y el motor de cuatro tiempos',
+    formula: ['\\eta_{\\text{Otto}} = 1 - r^{1-\\gamma}', 'r = \\frac{V_{\\text{máx}}}{V_{\\text{mín}}}'],
+    queDice: 'Es el modelo ideal del motor naftero: dos adiabáticas y dos isocóricas. Su {{teta|rendimiento}} depende solo de la {{tr|relación de compresión}} y de {{tgamma|γ}}, no de cuánto {{tQ|calor}} se entregue.',
+    deDondeViene: 'Correspondencia con los cuatro tiempos:\n1) Admisión: el pistón baja y entra la mezcla (en el ciclo ideal no aparece: se supone el mismo gas siempre).\n2) Compresión: el pistón sube con las válvulas cerradas, tan rápido que es casi adiabática (1→2).\n3) Explosión y expansión: la chispa enciende la mezcla; la combustión es casi instantánea, a volumen constante (2→3), y después los gases empujan el pistón hacia abajo (3→4, el tiempo de potencia).\n4) Escape: se abre la válvula y los gases calientes salen; el ciclo ideal lo reemplaza por la cesión de {{tQ|calor}} a volumen constante (4→1).\n\nLa fórmula del rendimiento sale de que el {{tQ|calor}} se intercambia solo en las isocóricas y de que las dos adiabáticas tienen la misma relación $r$.',
+    cuandoSirve: 'Para estimar cómo influye $r$ en el rendimiento. El motor real rinde menos: fricción, combustión que no es instantánea, pérdidas de {{tQ|calor}} por las paredes, gases que no son ideales. El límite de $r$ es la detonación (autoencendido de la mezcla), por eso los nafteros usan $r \\approx 8$ a 12.',
+    enElParcial: { texto: 'Con r = 2 y γ = 5/3: $\\eta = 1 - 2^{-2/3} = 37{,}0$ %, igual que el cálculo energético.', paso: 8 },
+    nota: 'El ciclo Diesel cambia la isocórica de aporte de {{tQ|calor}} por una isobárica: el combustible se inyecta y se quema mientras el pistón baja. Enciende por compresión, sin chispa, y por eso usa relaciones de compresión más altas.',
+  },
+  {
+    id: 'segundo-principio',
+    titulo: 'Segundo principio: Kelvin-Planck y Clausius',
+    queDice: '**Kelvin-Planck:** es imposible un proceso cíclico cuyo único resultado sea absorber {{tQ|calor}} de un solo foco y convertirlo íntegramente en {{tW|trabajo}}. Todo motor tiene que ceder {{tQ|calor}} a un foco más frío.\n\n**Clausius:** es imposible un proceso cuyo único resultado sea pasar {{tQ|calor}} de un cuerpo frío a uno caliente. Una heladera puede hacerlo, pero consumiendo {{tW|trabajo}}.',
+    deDondeViene: 'Son principios: resumen la experiencia, no se deducen de nada más básico. Son **equivalentes**: si se pudiera violar uno, se podría violar el otro. Con un motor que viole Kelvin-Planck se podría mover una heladera y el conjunto pasaría {{tQ|calor}} de frío a caliente sin nada más (viola Clausius); con un dispositivo que viole Clausius se le devolvería al foco caliente el {{tQ|calor}} que cede un motor, y el conjunto convertiría {{tQ|calor}} de un solo foco en {{tW|trabajo}} (viola Kelvin-Planck).',
+    cuandoSirve: 'Para saber qué procesos son posibles. Kelvin-Planck prohíbe el móvil perpetuo de segunda especie y obliga a $\\eta < 1$; Clausius explica por qué el {{tQ|calor}} fluye solo de caliente a frío.',
+    enElParcial: { texto: 'Kelvin-Planck: la etapa 4→1 cede 1048,5 kJ de forma obligatoria para cerrar el ciclo. Clausius: al revés, el ciclo lleva calor a la zona caliente solo si recibe 615,9 kJ de trabajo.', paso: 9 },
+  },
+  {
+    id: 'carnot',
+    titulo: 'Teorema de Carnot',
+    formula: ['\\eta_{\\text{Carnot}} = 1 - \\frac{T_f}{T_c}'],
+    queDice: 'Ninguna máquina que trabaje entre dos focos puede tener mayor {{teta|rendimiento}} que una máquina reversible entre esos mismos focos, y todas las reversibles entre esos focos tienen el mismo, que depende solo de las {{tT|temperaturas}} (en kelvin). El ciclo de Carnot son dos isotermas (a $T_c$ y $T_f$) y dos adiabáticas.',
+    deDondeViene: 'Se demuestra con el segundo principio: si una máquina superara a la de Carnot, se la combina con un Carnot funcionando al revés y el conjunto violaría Kelvin-Planck o Clausius. La fórmula sale de calcular el ciclo de Carnot con un gas ideal: $Q_c/T_c = |Q_f|/T_f$.',
+    cuandoSirve: 'Da el techo teórico de cualquier motor entre dos temperaturas. Para un ciclo que intercambia {{tQ|calor}} a temperaturas variables (como el Otto) no da "su" rendimiento reversible, sino una cota usando las temperaturas extremas.',
+    enElParcial: { texto: 'Entre 600 K y 1500 K: $\\eta_{\\text{Carnot}} = 60{,}0$ % $> \\eta_{\\text{Otto}} = 37{,}0$ %. El Otto alcanza el 62 % del máximo.', paso: 9 },
+    nota: 'Para mejorar un Carnot hay que bajar $T_f$ o subir $T_c$. En un Otto, en cambio, el {{teta|rendimiento}} no depende de las temperaturas sino de $r$.',
+  },
+  {
+    id: 'entropia',
+    titulo: 'Entropía y desigualdad de Clausius',
+    formula: ['dS = \\frac{\\delta Q_{\\text{rev}}}{T}', '\\oint \\frac{\\delta Q}{T} \\le 0', '\\Delta S_{\\text{isocórica}} = n\\,c_V \\ln\\frac{T_f}{T_i}'],
+    queDice: 'La {{tS|entropía}} es una función de estado: en un ciclo $\\Delta S = 0$. Se calcula integrando $\\delta Q/T$ por un camino **reversible**. En una adiabática reversible no cambia (isentrópica). La desigualdad de Clausius dice que en un ciclo la suma de $\\delta Q/T$ (con $T$ la del foco) es cero si todo es reversible y negativa si hay irreversibilidades. Para un sistema aislado, $\\Delta S \\ge 0$.',
+    deDondeViene: 'Del teorema de Carnot: en un Carnot reversible $Q_c/T_c + Q_f/T_f = 0$; cualquier ciclo reversible se puede aproximar por muchos ciclos de Carnot chiquitos, y entonces $\\oint \\delta Q_{\\text{rev}}/T = 0$. Que esa integral no dependa del camino define una función de estado, la {{tS|entropía}}.',
+    cuandoSirve: 'Para decidir si un proceso es posible o reversible, y para calcular el "desorden" que se genera. El {{tQ|calor}} que pasa con un salto finito de temperatura siempre genera {{tS|entropía}}.',
+    enElParcial: { texto: 'ΔS₂₃ = +1380,6 J/K y ΔS₄₁ = −1380,6 J/K: en el ciclo ΔS = 0. Con focos fijos a 1500 K y 600 K, $\\oint \\delta Q/T_{\\text{foco}} = -0{,}638$ kJ/K $< 0$.', paso: 9 },
+  },
+]
+
+export const PREGUNTAS = [
+  {
+    pregunta: '¿Qué condiciones tiene que cumplir un gas para considerarlo ideal?',
+    respuesta: 'Baja densidad: que las moléculas estén lejos unas de otras, así su tamaño y sus atracciones son despreciables. En la práctica, presiones moderadas y temperaturas lejos de la condensación. En ese caso vale PV = nRT y la {{tU|energía interna}} depende solo de la temperatura.',
+    tema: 'Gas ideal',
+  },
+  {
+    pregunta: '¿Por qué la {{tU|energía interna}} de un gas ideal depende solo de la temperatura?',
+    respuesta: 'Porque sus moléculas no interactúan: no hay energía potencial entre ellas, solo cinética, y la cinética media es proporcional a T. Experimentalmente lo mostró Joule: en una expansión libre (sin {{tW|trabajo}} ni {{tQ|calor}}) el volumen cambia y la temperatura no.',
+    tema: 'Energía interna',
+  },
+  {
+    pregunta: '¿Por qué $\\Delta U = n\\,c_V\\,\\Delta T$ vale también en las adiabáticas, si $c_V$ es "a volumen constante"?',
+    respuesta: 'Porque U es función de estado y en un gas ideal depende solo de T. Entre dos temperaturas cualquiera, ΔU es la misma por cualquier camino; se puede elegir uno isocórico imaginario, donde W = 0 y ΔU = Q = $n\\,c_V\\,\\Delta T$. El "a volumen constante" se refiere a cómo se mide $c_V$, no a dónde se puede usar.',
+    tema: 'Energía interna',
+  },
+  {
+    pregunta: '¿Por qué $c_P$ es mayor que $c_V$?',
+    respuesta: 'Porque a presión constante el gas se expande al calentarse y parte del {{tQ|calor}} se va como {{tW|trabajo}} sobre el entorno. Para subir la temperatura lo mismo hace falta más {{tQ|calor}}. La diferencia, por mol y por kelvin, es justamente R (Mayer).',
+    tema: 'Mayer',
+  },
+  {
+    pregunta: '¿Qué significa que el {{tQ|calor}} y el {{tW|trabajo}} no sean funciones de estado?',
+    respuesta: 'Que no se puede hablar del "{{tQ|calor}} que tiene" un gas: Q y W describen cómo se transfiere energía en un proceso, y dependen del camino entre los estados. Lo que sí depende solo de los estados es U, y por eso Q − W es igual por cualquier camino. En un ciclo ΔU = 0, pero Q y W netos no son cero.',
+    tema: 'Primer principio',
+  },
+  {
+    pregunta: '¿Por qué la adiabática es más empinada que la isoterma en el plano P–V?',
+    respuesta: 'En la isoterma P ∝ 1/V; en la adiabática P ∝ $V^{-\\gamma}$ con {{tgamma|γ}} > 1. Físicamente: al comprimir sin que salga {{tQ|calor}}, el {{tW|trabajo}} recibido calienta el gas, y la presión sube por la reducción de volumen y además por el aumento de temperatura.',
+    tema: 'Adiabática',
+  },
+  {
+    pregunta: 'La expresión $PV^{\\gamma} = \\text{cte}$, ¿es una ley?',
+    respuesta: 'No. Se deduce del primer principio con Q = 0, usando la ecuación de estado y la relación de Mayer. Vale solo para gases ideales en procesos adiabáticos cuasiestáticos; una expansión libre también es adiabática pero no la cumple.',
+    tema: 'Adiabática',
+  },
+  {
+    pregunta: '¿Qué representa el área encerrada por un ciclo en el plano P–V?',
+    respuesta: 'El {{tW|trabajo}} neto de una vuelta. El {{tW|trabajo}} de cada etapa es el área bajo su curva, positiva al expandirse y negativa al comprimirse; al sumar queda el área entre las curvas. Si se recorre en sentido horario el {{tW|trabajo}} neto es positivo (motor); si es antihorario, negativo (heladera o bomba de {{tQ|calor}}).',
+    tema: 'Ciclos',
+  },
+  {
+    pregunta: '¿Cómo se relacionan las etapas del ciclo Otto con el motor de cuatro tiempos?',
+    respuesta: 'Compresión → adiabática 1→2. Chispa y combustión casi instantánea → isocórica 2→3. Tiempo de potencia → adiabática 3→4. Apertura de la válvula de escape → isocórica 4→1, que en el modelo reemplaza la salida de gases calientes. La admisión y el escape propiamente dichos no aparecen, porque el modelo supone siempre el mismo gas.',
+    tema: 'Ciclo Otto',
+  },
+  {
+    pregunta: '¿Por qué el {{teta|rendimiento}} del Otto ideal no depende de cuánto {{tQ|calor}} se le entregue?',
+    respuesta: 'Porque el {{tQ|calor}} cedido es proporcional al absorbido: las dos adiabáticas tienen la misma {{tr|relación de compresión}}, así que T₄/T₁ = T₃/T₂ y (T₄ − T₁) = (T₃ − T₂)·$r^{1-\\gamma}$. Más {{tQ|calor}} da un ciclo más grande, con más {{tW|trabajo}}, pero la misma fracción. Por eso en el ejercicio la lectura alternativa (P₃ = 5·P₂) da el mismo 37 %.',
+    tema: 'Ciclo Otto',
+  },
+  {
+    pregunta: '¿Por qué el motor tiene que ceder {{tQ|calor}} sí o sí? ¿No es una pérdida evitable?',
+    respuesta: 'No es evitable: es el enunciado de Kelvin-Planck. Sin ceder {{tQ|calor}} el gas no puede volver al estado inicial para repetir el ciclo (en el ejercicio, llega a 4 más caliente que 1). Si se pudiera convertir todo el {{tQ|calor}} en {{tW|trabajo}} sería un móvil perpetuo de segunda especie, con {{teta|η}} = 100 %.',
+    tema: 'Segundo principio',
+  },
+  {
+    pregunta: '¿Por qué los enunciados de Kelvin-Planck y de Clausius son equivalentes?',
+    respuesta: 'Porque violar uno permite violar el otro. Un motor que convirtiera todo el {{tQ|calor}} en {{tW|trabajo}} podría mover una heladera, y el conjunto pasaría {{tQ|calor}} de frío a caliente sin nada más. Y un aparato que pasara {{tQ|calor}} de frío a caliente solo podría devolverle al foco caliente lo que cede un motor: el conjunto convertiría en {{tW|trabajo}} el {{tQ|calor}} de un único foco.',
+    tema: 'Segundo principio',
+  },
+  {
+    pregunta: '¿Qué dice el teorema de Carnot y por qué el Otto queda por debajo?',
+    respuesta: 'Que ninguna máquina entre dos temperaturas supera a una reversible entre ellas, cuyo {{teta|rendimiento}} es $1 - T_f/T_c$. El Otto no toma {{tQ|calor}} solo a la temperatura máxima ni lo cede solo a la mínima: lo intercambia mientras la temperatura del gas va cambiando. Por eso el 60 % de Carnot es una cota, no el rendimiento de "su" versión reversible.',
+    tema: 'Carnot',
+  },
+  {
+    pregunta: '¿Qué significa que la {{tS|entropía}} del gas no cambie en un ciclo, si el ciclo absorbe y cede {{tQ|calor}}?',
+    respuesta: 'Que la {{tS|entropía}} es función de estado: el gas vuelve al mismo estado y tiene la misma {{tS|entropía}}. Lo que gana en la isocórica de aporte de {{tQ|calor}} lo pierde en la de cesión. Si hubo irreversibilidades, la {{tS|entropía}} que se genera va a parar al entorno, no al gas.',
+    tema: 'Entropía',
+  },
+  {
+    pregunta: '¿Qué indica la desigualdad de Clausius cuando da menor que cero?',
+    respuesta: 'Que en el ciclo hay procesos irreversibles: se genera {{tS|entropía}}. En el ejercicio, si el {{tQ|calor}} se intercambiara con focos fijos a 1500 K y 600 K, el gas lo recibiría estando más frío que el foco y lo cedería estando más caliente: son pasajes de {{tQ|calor}} con salto finito de temperatura, que son irreversibles. Si fuera igual a cero, el ciclo sería reversible.',
+    tema: 'Entropía',
+  },
+  {
+    pregunta: 'Si un ciclo se recorre al revés, ¿qué hace y qué principio ilustra?',
+    respuesta: 'Funciona como heladera o bomba de {{tQ|calor}}: absorbe {{tQ|calor}} en la parte fría del ciclo y lo cede en la caliente. Pero necesita que se le entregue {{tW|trabajo}} (el área del ciclo). Ilustra el enunciado de Clausius: el {{tQ|calor}} no pasa solo de frío a caliente; hay que pagarlo con {{tW|trabajo}}.',
+    tema: 'Segundo principio',
+  },
+]
