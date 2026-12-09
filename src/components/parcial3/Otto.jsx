@@ -4,6 +4,7 @@ import OttoEnunciado from './otto/OttoEnunciado'
 import OttoVisual from './otto/OttoVisual'
 import './otto/Otto.css'
 import * as teoria from './otto/teoria/teoriaOtto'
+import * as detalle from './otto/detallesOtto'
 
 // Pasos de la resolución (ver formato en StepperResolucion.jsx). Fuente: resolución del grupo (PDF),
 // Ejercicio 1. El Visual espera 9 pasos (índices 0 a 8).
@@ -47,11 +48,11 @@ const PASOS = [
       + '\n\nDe ahí salen los dos calores específicos y su cociente {{tgamma|γ}}, que es el exponente de las adiabáticas.'
       + '\n\nComo $\\gamma > 1$, la adiabática es más empinada que la isoterma: si se comprime sin que el {{tQ|calor}} pueda salir, el gas se calienta y la presión sube más (en el gráfico, 31,75 atm contra 20 atm).',
     formula: [
-      'U = \\tfrac{3}{2}\\, nRT \\;\\Rightarrow\\; c_V = \\frac{1}{n}\\frac{dU}{dT} = \\tfrac{3}{2}R',
+      { tex: 'U = \\tfrac{3}{2}\\, nRT \\;\\Rightarrow\\; c_V = \\frac{1}{n}\\frac{dU}{dT} = \\tfrac{3}{2}R', detalle: detalle.DETALLE_CV },
       'c_V = \\hl{12{,}47}\\ \\text{J/(mol}\\cdot\\text{K)}',
-      'c_P - c_V = R \\;\\Rightarrow\\; c_P = \\tfrac{5}{2}R',
+      { tex: 'c_P - c_V = R \\;\\Rightarrow\\; c_P = \\tfrac{5}{2}R', detalle: detalle.DETALLE_MAYER },
       'c_P = \\hl{20{,}79}\\ \\text{J/(mol}\\cdot\\text{K)}',
-      '\\gamma = \\frac{c_P}{c_V} = \\frac{5/2}{3/2} = \\hl{\\tfrac{5}{3}} \\approx 1{,}667',
+      { tex: '\\gamma = \\frac{c_P}{c_V} = \\frac{5/2}{3/2} = \\hl{\\tfrac{5}{3}} \\approx 1{,}667', detalle: detalle.DETALLE_GAMMA },
     ],
     simbolos: [
       { simbolo: 'U',      significado: '{{tU|Energía interna}} del gas [J]' },
@@ -75,9 +76,9 @@ const PASOS = [
       + '\n\nEl gas sigue la curva {{eq_adiab|adiabática}}, que no es una ley sino una consecuencia del primer principio (ver "¿De dónde sale?").'
       + '\n\nCon el volumen a la mitad, la temperatura sube a 952,4 K y la presión a 31,75 atm. La presión crece más que el doble porque, además de achicarse el volumen, sube la temperatura.',
     formula: [
-      '\\eq{adiab}{PV^{\\gamma} = \\text{cte}} \\qquad TV^{\\gamma-1} = \\text{cte}',
-      'T_2 = T_1\\left(\\frac{V_1}{V_2}\\right)^{\\gamma-1} = 600 \\cdot 2^{2/3} = \\hl{952{,}4}\\ \\text{K}',
-      'P_2 = P_1\\left(\\frac{V_1}{V_2}\\right)^{\\gamma} = 10 \\cdot 2^{5/3} = \\hl{31{,}75}\\ \\text{atm}',
+      { tex: '\\eq{adiab}{PV^{\\gamma} = \\text{cte}} \\qquad TV^{\\gamma-1} = \\text{cte}', detalle: detalle.DETALLE_ADIABATICA },
+      { tex: 'T_2 = T_1\\left(\\frac{V_1}{V_2}\\right)^{\\gamma-1} = 600 \\cdot 2^{2/3} = \\hl{952{,}4}\\ \\text{K}', detalle: detalle.DETALLE_T2 },
+      { tex: 'P_2 = P_1\\left(\\frac{V_1}{V_2}\\right)^{\\gamma} = 10 \\cdot 2^{5/3} = \\hl{31{,}75}\\ \\text{atm}', detalle: detalle.DETALLE_P2 },
     ],
     simbolos: [
       { simbolo: '\\gamma - 1', significado: 'Exponente de la temperatura = 2/3' },

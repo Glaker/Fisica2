@@ -1,5 +1,6 @@
 import { useState, useEffect, useLayoutEffect, useMemo, useRef } from 'react'
 import Formula, { MathText, MathParagraphs, EcuacionesContext } from './Formula'
+import FormulaConDetalle from './DetalleFormula'
 import './StepperResolucion.css'
 
 /*
@@ -11,6 +12,8 @@ import './StepperResolucion.css'
  *       titulo:   'Ley de Ampère',                       // obligatorio
  *       texto:    'Explicación... admite $x^2$ inline',  // párrafos separados por \n\n
  *       formula:  '\\oint \\vec B \\cdot d\\vec l = \\mu_0 I_{enc}',   // string LaTeX o array de strings
+ *                 // cada elemento puede ser también { tex, detalle }: la fórmula muestra un cuadro
+ *                 // con el desarrollo al pasar el mouse (formato de `detalle` en DetalleFormula.jsx)
  *       simbolos: [{ simbolo: '\\mu_0', significado: 'Permeabilidad del vacío' }],
  *       origen:   'Texto de "¿De dónde sale?" (opcional)',
  *       pregunta: 'Pregunta' | { pregunta, respuesta }   (opcional)
@@ -26,11 +29,12 @@ import './StepperResolucion.css'
 const NUM_SLOTS = 6
 const claveEnFormulas = /\\eq\{(\w+)\}/g
 const claveEnTexto = /\{\{eq_(\w+)\|/g
+const texDe = f => (typeof f === 'string' ? f : f.tex)
 
 function clavesDe(paso) {
   const fs = paso.formula == null ? [] : Array.isArray(paso.formula) ? paso.formula : [paso.formula]
   const out = new Set()
-  for (const m of fs.join('\n').matchAll(claveEnFormulas)) out.add(m[1])
+  for (const m of fs.map(texDe).join('\n').matchAll(claveEnFormulas)) out.add(m[1])
   for (const m of [paso.texto, paso.origen].filter(Boolean).join('\n').matchAll(claveEnTexto)) out.add(m[1])
   return out
 }
@@ -132,7 +136,7 @@ export default function StepperResolucion({ pasos, Visual, pasoInicial = 0, onPa
   const pregunta = typeof actual.pregunta === 'string'
     ? { pregunta: actual.pregunta } : actual.pregunta
   const clavesPaso = ecuaciones ? [...clavesDe(actual)].filter(k => ecuaciones[k]) : []
-  const hayHl = formulas.some(f => f.includes('\\hl{'))
+  const hayHl = formulas.some(f => texDe(f).includes('\\hl{'))
 
   const esUltimo = pasoVista === pasos.length - 1 && midiendo == null
 
@@ -186,7 +190,9 @@ export default function StepperResolucion({ pasos, Visual, pasoInicial = 0, onPa
                   )}
                 </ul>
               )}
-              {formulas.map((tex, i) => <Formula key={i} tex={tex} block />)}
+              {formulas.map((f, i) => (typeof f === 'string' || !f.detalle
+                ? <Formula key={i} tex={texDe(f)} block />
+                : <FormulaConDetalle key={i} tex={f.tex} detalle={f.detalle} />))}
             </div>
           )}
 
